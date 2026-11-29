@@ -1,662 +1,376 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>The Frame Studio | Stories in Every Frame</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            --bg: #11100f;
-            --panel: #1d1b19;
-            --gold: #c9a77c;
-            --muted: #aaa39b;
-            --white: #f9f5ef
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        html {
-            scroll-behavior: smooth
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--white);
-            font-family: 'DM Sans', sans-serif
-        }
-
-        h1,
-        h2,
-        h3 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 500
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit
-        }
-
-        button,
-        input,
-        textarea,
-        select {
-            font: inherit
-        }
-
-        header {
-            position: absolute;
-            z-index: 10;
-            top: 0;
-            width: 100%;
-            padding: 25px 6%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: linear-gradient(#0008, transparent)
-        }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 26px;
-            letter-spacing: 1px
-        }
-
-        .logo span {
-            color: var(--gold)
-        }
-
-        nav {
-            display: flex;
-            gap: 30px;
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 2px
-        }
-
-        nav a:hover {
-            color: var(--gold)
-        }
-
-        .btn {
-            display: inline-block;
-            border: 1px solid var(--gold);
-            padding: 14px 26px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 11px;
-            background: var(--gold);
-            color: #16120e;
-            cursor: pointer;
-            font-weight: 700;
-            transition: .2s
-        }
-
-        .btn:hover {
-            background: #e8c69b
-        }
-
-        .btn.outline {
-            background: transparent;
-            color: var(--white)
-        }
-
-        .btn.outline:hover {
-            background: var(--gold);
-            color: #111
-        }
-
-        .hero {
-            min-height: 94vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 100px 20px;
-            background: linear-gradient(#0007, #0008), url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1800&q=85') center/cover
-        }
-
-        .eyebrow {
-            color: var(--gold);
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            font-size: 11px;
-            font-weight: 700
-        }
-
-        .hero h1 {
-            font-size: clamp(52px, 8vw, 112px);
-            line-height: 1.05;
-            margin: 24px auto;
-            max-width: 1050px
-        }
-
-        .hero p {
-            color: #eee;
-            line-height: 1.8;
-            font-size: 16px;
-            max-width: 520px;
-            margin: 0 auto 35px
-        }
-
-        .actions {
-            display: flex;
-            gap: 14px;
-            justify-content: center;
-            flex-wrap: wrap
-        }
-
-        .section {
-            padding: 100px 6%;
-            max-width: 1500px;
-            margin: auto
-        }
-
-        .section-heading {
-            text-align: center;
-            margin-bottom: 55px
-        }
-
-        .section-heading h2 {
-            font-size: clamp(38px, 5vw, 62px);
-            margin: 13px 0
-        }
-
-        .section-heading p {
-            color: var(--muted);
-            max-width: 540px;
-            margin: auto;
-            line-height: 1.8
-        }
-
-        .filters {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 40px
-        }
-
-        .filter {
-            border: 1px solid #4b433b;
-            color: #ccc;
-            background: transparent;
-            padding: 11px 19px;
-            cursor: pointer;
-            font-size: 12px;
-            letter-spacing: 1px
-        }
-
-        .filter.active,
-        .filter:hover {
-            background: var(--gold);
-            color: #16120e;
-            border-color: var(--gold)
-        }
-
-        .albums {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px
-        }
-
-        .album {
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            aspect-ratio: 4/5;
-            background: #27231f
-        }
-
-        .album img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform .6s
-        }
-
-        .album:hover img {
-            transform: scale(1.07)
-        }
-
-        .album:after {
-            content: '';
-            position: absolute;
-            inset: 35% 0 0;
-            background: linear-gradient(transparent, #000c);
-            pointer-events: none
-        }
-
-        .album-content {
-            position: absolute;
-            bottom: 25px;
-            left: 26px;
-            z-index: 1
-        }
-
-        .album-content small {
-            color: #e6c39a;
-            letter-spacing: 2px;
-            text-transform: uppercase
-        }
-
-        .album-content h3 {
-            font-size: 28px;
-            margin: 7px 0
-        }
-
-        .album-content span {
-            font-size: 12px;
-            color: #ddd
-        }
-
-        .about {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 70px;
-            align-items: center
-        }
-
-        .about img {
-            width: 100%;
-            height: 560px;
-            object-fit: cover
-        }
-
-        .about h2 {
-            font-size: clamp(38px, 5vw, 65px);
-            line-height: 1.13
-        }
-
-        .about p {
-            line-height: 2;
-            color: var(--muted)
-        }
-
-        .stats {
-            display: flex;
-            gap: 35px;
-            margin-top: 30px
-        }
-
-        .stats strong {
-            display: block;
-            font-family: 'Playfair Display';
-            font-size: 37px;
-            color: var(--gold)
-        }
-
-        .stats small {
-            color: var(--muted)
-        }
-
-        .services {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px
-        }
-
-        .service {
-            padding: 35px;
-            background: var(--panel);
-            border: 1px solid #332d27
-        }
-
-        .service .num {
-            color: var(--gold);
-            letter-spacing: 3px
-        }
-
-        .service h3 {
-            font-size: 26px
-        }
-
-        .service p {
-            color: var(--muted);
-            line-height: 1.8;
-            font-size: 14px
-        }
-
-        .contact {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 65px
-        }
-
-        .contact h2 {
-            font-size: 54px
-        }
-
-        .contact p {
-            color: var(--muted);
-            line-height: 1.9
-        }
-
-        .detail {
-            padding: 15px 0;
-            border-bottom: 1px solid #3b332d
-        }
-
-        .detail strong {
-            display: block;
-            color: var(--gold);
-            font-size: 11px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 8px
-        }
-
-        .contact form {
-            background: var(--panel);
-            padding: 35px;
-            display: grid;
-            gap: 17px
-        }
-
-        label {
-            font-size: 12px;
-            color: #d7cfc5
-        }
-
-        input,
-        select,
-        textarea {
-            width: 100%;
-            padding: 14px;
-            background: #141210;
-            border: 1px solid #4a4139;
-            color: white;
-            margin-top: 8px;
-            outline: none
-        }
-
-        input:focus,
-        textarea:focus,
-        select:focus {
-            border-color: var(--gold)
-        }
-
-        textarea {
-            min-height: 115px;
-            resize: vertical
-        }
-
-        footer {
-            padding: 35px 6%;
-            border-top: 1px solid #332e29;
-            display: flex;
-            justify-content: space-between;
-            color: var(--muted);
-            font-size: 12px
-        }
-
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 99;
-            background: #000e;
-            align-items: center;
-            justify-content: center;
-            padding: 65px 18px 30px
-        }
-
-        .lightbox.open {
-            display: flex
-        }
-
-        .lightbox img {
-            max-width: 90vw;
-            max-height: 79vh;
-            object-fit: contain
-        }
-
-        .close,
-        .prev,
-        .next {
-            position: absolute;
-            border: 0;
-            background: #ffffff20;
-            color: white;
-            font-size: 30px;
-            cursor: pointer;
-            padding: 10px 18px
-        }
-
-        .close {
-            top: 15px;
-            right: 25px
-        }
-
-        .prev {
-            left: 12px
-        }
-
-        .next {
-            right: 12px
-        }
-
-        .counter {
-            position: absolute;
-            bottom: 13px;
-            font-size: 12px;
-            color: #ddd
-        }
-
-        .hidden {
-            display: none !important
-        }
-
-        @media(max-width:850px) {
-            nav {
-                gap: 12px;
-                font-size: 10px
-            }
-
-            .albums,
-            .services {
-                grid-template-columns: repeat(2, 1fr)
-            }
-
-            .about,
-            .contact {
-                grid-template-columns: 1fr;
-                gap: 30px
-            }
-
-            .about img {
-                height: 400px
-            }
-
-            .section {
-                padding: 70px 5%
-            }
-        }
-
-        @media(max-width:540px) {
-            header {
-                padding: 20px 5%;
-                align-items: flex-start
-            }
-
-            .logo {
-                font-size: 19px
-            }
-
-            nav {
-                flex-wrap: wrap;
-                justify-content: flex-end;
-                max-width: 210px;
-                gap: 12px
-            }
-
-            .hero {
-                min-height: 80vh
-            }
-
-            .albums,
-            .services {
-                grid-template-columns: 1fr
-            }
-
-            .album {
-                aspect-ratio: 5/5
-            }
-
-            .stats {
-                gap: 20px
-            }
-
-            .contact h2 {
-                font-size: 40px
-            }
-
-            footer {
-                gap: 12px;
-                flex-direction: column
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Frame Studio | Stories in Every Frame</title>
+<meta name="description" content="The Frame Studio, Sangli: cinematic wedding, pre-wedding, baby shower, birthday and maternity photography.">
+<meta name="theme-color" content="#0d0c0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0c0b;--panel:#171513;--gold:#c9a77c;--gold2:#e8c69b;--muted:#a79f96;--white:#f9f5ef;--line:#ffffff14;--r:20px;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;margin:0}
+em{font-style:italic;color:var(--gold)}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+img{max-width:100%;display:block}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:5px;font-size:11px;font-weight:700}
+/* loader */
+#loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;text-align:center}
+#loader .logo{font-size:clamp(28px,5vw,44px)}
+#loader b{display:block;font:400 13px 'DM Sans';letter-spacing:4px;color:var(--gold);margin-top:18px}
+#loader i{display:block;height:1px;width:160px;margin:14px auto 0;background:var(--line);overflow:hidden}
+#loader i::after{content:"";display:block;height:100%;background:var(--gold);transform:scaleX(var(--p,0));transform-origin:left}
+/* progress + cursor */
+#prog{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;z-index:120}
+#cur,#curd{position:fixed;top:0;left:0;pointer-events:none;z-index:150;display:none;border-radius:50%}
+#cur{width:42px;height:42px;border:1px solid var(--gold);margin:-21px 0 0 -21px;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s}
+#curd{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--gold)}
+#cur.h{width:76px;height:76px;margin:-38px 0 0 -38px;background:#c9a77c22}
+@media(hover:hover) and (pointer:fine){#cur,#curd{display:block}.cur-on,.cur-on *{cursor:none!important}}
+/* header */
+header{position:fixed;z-index:100;top:0;left:0;right:0;padding:22px 6%;display:flex;align-items:center;justify-content:space-between;transition:background .4s,padding .4s,backdrop-filter .4s}
+header.s{background:#0d0c0bb8;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:14px 6%;border-bottom:1px solid var(--line)}
+.logo{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:1px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:34px;font-size:12px;text-transform:uppercase;letter-spacing:2.5px}
+nav a{position:relative;padding:6px 0;color:#f9f5efcc;transition:color .3s}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+nav a:hover,nav a.on{color:var(--gold)}
+nav a:hover::after,nav a.on::after{transform:scaleX(1);transform-origin:left}
+#burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#ffffff0a;cursor:pointer;position:relative}
+#burger i{position:absolute;left:14px;right:14px;height:1px;background:var(--white);transition:.4s var(--ease)}
+#burger i:nth-child(1){top:19px}#burger i:nth-child(2){top:26px}
+#burger[aria-expanded=true] i:nth-child(1){top:22px;transform:rotate(45deg)}
+#burger[aria-expanded=true] i:nth-child(2){top:22px;transform:rotate(-45deg)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;position:relative;overflow:hidden;border:1px solid var(--gold);padding:17px 32px;border-radius:99px;text-transform:uppercase;letter-spacing:2.5px;font-size:11px;font-weight:700;background:var(--gold);color:#16120e;cursor:pointer;transition:color .4s,box-shadow .4s,transform .2s;will-change:transform}
+.btn span{position:relative;z-index:1}
+.btn::before{content:"";position:absolute;inset:0;background:var(--white);transform:translateY(101%);transition:transform .5s var(--ease)}
+.btn:hover::before{transform:none}
+.btn:hover{box-shadow:0 14px 40px #c9a77c40}
+.btn.outline{background:#ffffff08;color:var(--white);backdrop-filter:blur(8px)}
+.btn.outline:hover{color:#111}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:140px 6% 100px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 75% 45%,#c9a77c1f,transparent 70%),radial-gradient(40% 50% at 10% 100%,#c9a77c14,transparent 70%)}
+.nogl .hero{background:linear-gradient(#0d0c0bcc,#0d0c0bee),url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80') center/cover}
+.hero-in{position:relative;max-width:720px}
+.hero h1{font-size:clamp(54px,9vw,128px);line-height:1;margin:26px 0}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}
+.ln>span{display:block}
+.hero p{color:#e7e1d9;line-height:1.8;font-size:17px;max-width:480px;margin:0 0 40px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.scroll{position:absolute;left:6%;bottom:34px;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px}
+.scroll::after{content:"";width:60px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:26px 0;background:#0d0c0b99;backdrop-filter:blur(6px)}
+.marq div{display:flex;width:max-content;animation:mq 34s linear infinite}
+.marq span{font:italic 400 clamp(26px,4vw,46px) 'Playfair Display',serif;color:#f9f5ef55;padding-right:40px;white-space:nowrap}
+.marq span b{color:var(--gold);font-style:normal;padding-left:40px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+.section{padding:130px 6%;max-width:1500px;margin:auto}
+.sh{margin-bottom:60px;max-width:760px}
+.sh h2{font-size:clamp(40px,6vw,84px);line-height:1.05;margin:16px 0 20px}
+.sh p{color:var(--muted);line-height:1.8;font-size:17px;margin:0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:50px}
+.filter{border:1px solid var(--line);background:#ffffff08;border-radius:99px;padding:12px 22px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.3s}
+.filter:hover{border-color:var(--gold)}
+.filter.active{background:var(--gold);color:#16120e;border-color:var(--gold);font-weight:700}
+.albums{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start;perspective:1200px}
+.album{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;cursor:pointer;background:var(--panel);transform-style:preserve-3d;will-change:transform;box-shadow:0 30px 60px -30px #000}
+.album:nth-child(3n+2){margin-top:70px}
+.album:nth-child(3n){margin-top:30px}
+.album img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.album:hover img{transform:scale(1.08)}
+.album::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#0d0c0bf0)}
+.album-content{position:absolute;z-index:2;left:26px;right:26px;bottom:24px;transform:translateZ(40px)}
+.album-content small{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:10px;font-weight:700}
+.album-content h3{font-size:28px;margin:8px 0 10px}
+.album-content span{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f9f5efaa;display:inline-block;transform:translateY(12px);opacity:0;transition:.5s var(--ease)}
+.album:hover .album-content span,.album:focus-visible .album-content span{transform:none;opacity:1}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.05fr;gap:90px;align-items:center}
+.frame{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+.frame::before{content:"";position:absolute;inset:14px;border:1px solid #c9a77c88;border-radius:calc(var(--r) - 8px);z-index:2;pointer-events:none}
+.frame img{width:100%;height:118%;object-fit:cover}
+.about h2{font-size:clamp(38px,5vw,68px);line-height:1.08;margin:18px 0 28px}
+.about p{color:var(--muted);line-height:1.9;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:44px 0 20px;padding-top:36px;border-top:1px solid var(--line)}
+.stats strong{display:block;font:400 clamp(38px,4.5vw,62px) 'Playfair Display',serif;color:var(--gold)}
+.stats small{color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.note{font-size:12px!important;color:#6f6962!important}
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service{position:relative;padding:44px 34px 40px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .6s var(--ease),border-color .4s}
+.service::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--x,50%) var(--y,0),#c9a77c26,transparent 60%);opacity:0;transition:opacity .4s}
+.service:hover{transform:translateY(-8px);border-color:#c9a77c66}
+.service:hover::before{opacity:1}
+.service>*{position:relative}
+.num{font:italic 400 15px 'Playfair Display',serif;color:var(--gold);margin-bottom:60px}
+.service h3{font-size:28px;margin-bottom:14px}
+.service p{color:var(--muted);line-height:1.8;margin:0;font-size:15px}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.contact h2{font-size:clamp(44px,6vw,92px);line-height:1.02;margin:18px 0 26px}
+.contact>div>p{color:var(--muted);line-height:1.8;font-size:17px}
+.detail{padding:20px 0;border-top:1px solid var(--line);color:#e7e1d9}
+.detail strong{display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+form{background:#171513cc;backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:28px;padding:44px;display:grid;gap:22px;align-self:start}
+label{display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+input,select,textarea{display:block;width:100%;margin-top:10px;background:transparent;border:0;border-bottom:1px solid #ffffff30;padding:12px 0;font-size:16px;letter-spacing:0;text-transform:none;border-radius:0;transition:border-color .3s}
+select option{background:#171513}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)}
+form .btn{justify-content:center}
+form small{color:var(--muted)}
+footer{padding:80px 6% 40px;border-top:1px solid var(--line);background:var(--bg);overflow:hidden}
+.big{font:400 clamp(48px,13vw,200px)/1 'Playfair Display',serif;color:#f9f5ef0d;white-space:nowrap;text-align:center;margin-bottom:40px}
+.fb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:300;background:#080706f2;backdrop-filter:blur(14px);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.5s var(--ease)}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox img{max-width:88vw;max-height:80vh;border-radius:14px;box-shadow:0 40px 120px #000;transform:scale(.94);transition:transform .7s var(--ease)}
+.lightbox.open img{transform:none}
+.lightbox button{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#ffffff0d;font-size:26px;cursor:pointer;transition:.3s}
+.lightbox button:hover{background:var(--gold);color:#111}
+.close{top:24px;right:24px}.prev{left:24px;top:50%}.next{right:24px;top:50%}
+.counter{position:absolute;bottom:28px;color:var(--muted);font-size:13px;letter-spacing:2px}
+/* anim states */
+.anim .rv{opacity:0;transform:translateY(44px)}
+.anim .ln>span{transform:translateY(112%)}
+.anim .hero .fx{opacity:0;transform:translateY(24px)}
+@media(max-width:1000px){.about,.contact{grid-template-columns:1fr;gap:50px}.services{grid-template-columns:1fr 1fr}.albums{grid-template-columns:1fr 1fr}.album:nth-child(n){margin-top:0}.album:nth-child(2n){margin-top:46px}}
+@media(max-width:760px){
+header{padding:16px 5%}
+#burger{display:block;z-index:3}
+nav{position:fixed;inset:0;background:#0d0c0bf7;backdrop-filter:blur(20px);flex-direction:column;justify-content:center;align-items:center;gap:26px;font:400 38px 'Playfair Display',serif;text-transform:none;letter-spacing:0;clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .8s var(--ease);z-index:2}
+nav.open{clip-path:circle(150% at calc(100% - 40px) 40px)}
+.section{padding:90px 5%}.hero{padding:120px 5% 90px}
+.albums,.services{grid-template-columns:1fr}.album:nth-child(n){margin-top:0}
+.stats{gap:10px}form{padding:28px 22px}.btn{padding:17px 26px}
+.scroll{display:none}.prev{left:10px}.next{right:10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-    <header><a class="logo" href="#home">THE FRAME <span>STUDIO.</span></a>
-        <nav><a href="#home">Home</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a
-                href="#services">Services</a><a href="#contact">Contact</a></nav>
-    </header>
-    <main>
-        <section class="hero" id="home">
-            <div>
-                <div class="eyebrow">Timeless • Authentic • Beautiful</div>
-                <h1>Every Moment<br>Has a Story.</h1>
-                <p>Beautifully preserving your once-in-a-lifetime memories, one heartfelt frame at a time.</p>
-                <div class="actions"><a class="btn" href="#portfolio">Explore Our Albums</a><a class="btn outline"
-                        href="#contact">Book a Session</a></div>
-            </div>
-        </section>
-        <section class="section" id="portfolio">
-            <div class="section-heading">
-                <div class="eyebrow">Our Selected Work</div>
-                <h2>Stories We've Captured</h2>
-                <p>Step inside our albums and discover the moments that make life extraordinary.</p>
-            </div>
-            <div class="filters"><button class="filter active" data-filter="all">All Albums</button><button
-                    class="filter" data-filter="wedding">Wedding</button><button class="filter" data-filter="baby">Baby
-                    Shower</button><button class="filter" data-filter="birthday">Birthday</button><button class="filter"
-                    data-filter="maternity">Maternity</button><button class="filter"
-                    data-filter="prewedding">Pre-Wedding</button></div>
-            <div class="albums" id="albums"></div>
-        </section>
-        <section class="section about" id="about"><img loading="lazy"
-                src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1000&q=85"
-                alt="Photographer with a camera">
-            <div>
-                <div class="eyebrow">Behind The Lens</div>
-                <h2>Capturing Feelings, Not Just Photographs.</h2>
-                <p>At The Frame Studio, we believe every smile, every tear, and every celebration deserves to be
-                    remembered. We create timeless visual stories with a natural, cinematic touch.</p>
-                <p>From grand weddings to intimate family celebrations, our passion is making your most meaningful
-                    memories last forever.</p>
-                <div class="stats">
-                    <div><strong>500+</strong><small>Happy Clients</small></div>
-                    <div><strong>8+</strong><small>Years Experience</small></div>
-                    <div><strong>1K+</strong><small>Stories Captured</small></div>
-                </div>
-                <p style="font-size:12px">*Sample studio statistics — replace with actual figures.</p>
-            </div>
-        </section>
-        <section class="section" id="services">
-            <div class="section-heading">
-                <div class="eyebrow">What We Offer</div>
-                <h2>Our Photography Services</h2>
-                <p>Creative coverage tailored to every chapter of your life.</p>
-            </div>
-            <div class="services">
-                <div class="service">
-                    <div class="num">01 /</div>
-                    <h3>Wedding Photography</h3>
-                    <p>Candid moments, rituals, portraits and cinematic wedding films.</p>
-                </div>
-                <div class="service">
-                    <div class="num">02 /</div>
-                    <h3>Pre-Wedding Shoots</h3>
-                    <p>Romantic, editorial storytelling at locations you love.</p>
-                </div>
-                <div class="service">
-                    <div class="num">03 /</div>
-                    <h3>Baby Shower</h3>
-                    <p>Warm, joyful memories celebrating your little one's arrival.</p>
-                </div>
-                <div class="service">
-                    <div class="num">04 /</div>
-                    <h3>Birthday Events</h3>
-                    <p>Colorful celebrations, candid laughter and milestone memories.</p>
-                </div>
-                <div class="service">
-                    <div class="num">05 /</div>
-                    <h3>Maternity Portraits</h3>
-                    <p>Elegant and intimate portraits of your beautiful journey.</p>
-                </div>
-                <div class="service">
-                    <div class="num">06 /</div>
-                    <h3>Family & Events</h3>
-                    <p>Professional coverage for engagements, family and special occasions.</p>
-                </div>
-            </div>
-        </section>
-        <section class="section contact" id="contact">
-            <div>
-                <div class="eyebrow">Let's Create Memories</div>
-                <h2>Tell Us Your Story.</h2>
-                <p>Planning something special? We'd love to capture it. Get in touch for dates, packages and bookings.
-                </p>
-                <div class="detail"><strong>Call / WhatsApp</strong>+91 98765 43210</div>
-                <div class="detail"><strong>Email</strong>hello@theframestudio.example</div>
-                <div class="detail"><strong>Visit Studio</strong>123, Main Road, Sangli, Maharashtra 416416</div>
-                <div class="detail"><strong>Instagram</strong>@theframestudio</div>
-                <p style="font-size:12px">All contact details are placeholders. Replace before publishing.</p>
-            </div>
-            <form id="inquiry">
-                <div><label>Your Name<input name="name" required placeholder="Enter your full name"></label></div>
-                <div><label>Phone Number<input name="phone" type="tel" required
-                            placeholder="Your contact number"></label></div>
-                <div><label>Event Type<select name="event">
-                            <option>Wedding</option>
-                            <option>Pre-Wedding</option>
-                            <option>Baby Shower</option>
-                            <option>Birthday</option>
-                            <option>Maternity</option>
-                            <option>Other Event</option>
-                        </select></label></div>
-                <div><label>Event Date<input name="date" type="date"></label></div>
-                <div><label>Your Message<textarea name="message"
-                            placeholder="Tell us about your event..."></textarea></label></div><button class="btn"
-                    type="submit">Send Inquiry on WhatsApp ↗</button><small style="color:#aaa">Opens WhatsApp with your
-                    inquiry; no information is stored on this website.</small>
-            </form>
-        </section>
-    </main>
-    <footer><span>© <span id="year"></span> The Frame Studio. All rights reserved.</span><span>Made with love for life's
-            beautiful moments.</span></footer>
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery"><button class="close"
-            id="close" aria-label="Close gallery">×</button><button class="prev" id="prev"
-            aria-label="Previous photo">‹</button><img id="large" alt="Selected portfolio photograph"><button
-            class="next" id="next" aria-label="Next photo">›</button>
-        <div class="counter" id="counter"></div>
-    </div>
-    <script>
-        // Replace these sample Unsplash photographs with the studio's actual client album images.
-        const photos = [{cat: 'wedding', title: 'A Forever Kind of Love', type: 'Wedding Album', id: 'photo-1519741497674-611481863552'}, {cat: 'baby', title: 'A Little Miracle', type: 'Baby Shower Album', id: 'photo-1515488042361-ee00e0ddd4e4'}, {cat: 'birthday', title: 'Moments of Joy', type: 'Birthday Album', id: 'photo-1464366400600-7168b8af9bc3'}, {cat: 'prewedding', title: 'Love in the Air', type: 'Pre-Wedding Album', id: 'photo-1529636798458-92182e662485'}, {cat: 'maternity', title: 'The Beautiful Wait', type: 'Maternity Album', id: 'photo-1491013516836-7db643ee125a'}, {cat: 'wedding', title: 'Together Forever', type: 'Wedding Album', id: 'photo-1537633552985-df8429e8048b'}, {cat: 'birthday', title: 'Celebrate Life', type: 'Birthday Album', id: 'photo-1530103862676-de8c9debad1d'}, {cat: 'baby', title: 'Sweet Beginnings', type: 'Baby Shower Album', id: 'photo-1544126592-807ade215a0b'}, {cat: 'prewedding', title: 'Our Love Story', type: 'Pre-Wedding Album', id: 'photo-1511285560929-80b456fea0bc'}]; const albums = document.getElementById('albums'); let shown = photos.slice(), current = 0; function render(cat = 'all') {shown = photos.filter(p => cat === 'all' || p.cat === cat); albums.innerHTML = shown.map((p, i) => `<article class="album" tabindex="0" role="button" aria-label="Open ${p.title} photo" data-i="${i}"><img loading="lazy" src="https://images.unsplash.com/${p.id}?w=750&q=80" alt="${p.type}: ${p.title}"><div class="album-content"><small>${p.type}</small><h3>${p.title}</h3><span>View Photograph ↗</span></div></article>`).join(''); albums.querySelectorAll('.album').forEach(el => {el.addEventListener('click', () => openPhoto(+el.dataset.i)); el.addEventListener('keydown', e => {if (e.key === 'Enter') openPhoto(+el.dataset.i)})})} function openPhoto(i) {current = (i + shown.length) % shown.length; document.getElementById('large').src = `https://images.unsplash.com/${shown[current].id}?w=1600&q=90`; document.getElementById('large').alt = shown[current].title; document.getElementById('counter').textContent = `${current + 1} / ${shown.length} · ${shown[current].title}`; document.getElementById('lightbox').classList.add('open')} document.getElementById('close').onclick = () => document.getElementById('lightbox').classList.remove('open'); document.getElementById('prev').onclick = () => openPhoto(current - 1); document.getElementById('next').onclick = () => openPhoto(current + 1); document.getElementById('lightbox').onclick = e => {if (e.target.id === 'lightbox') e.currentTarget.classList.remove('open')}; document.addEventListener('keydown', e => {if (!document.getElementById('lightbox').classList.contains('open')) return; if (e.key === 'Escape') document.getElementById('close').click(); if (e.key === 'ArrowLeft') openPhoto(current - 1); if (e.key === 'ArrowRight') openPhoto(current + 1)}); document.querySelectorAll('.filter').forEach(b => b.onclick = () => {document.querySelector('.filter.active').classList.remove('active'); b.classList.add('active'); render(b.dataset.filter)}); document.getElementById('inquiry').onsubmit = e => {e.preventDefault(); let f = new FormData(e.currentTarget), msg = `Hello The Frame Studio!%0AName: ${encodeURIComponent(f.get('name'))}%0APhone: ${encodeURIComponent(f.get('phone'))}%0AEvent: ${encodeURIComponent(f.get('event'))}%0ADate: ${encodeURIComponent(f.get('date') || 'Not decided')}%0AMessage: ${encodeURIComponent(f.get('message') || 'Please share your packages.')}`; window.open(`https://wa.me/919876543210?text=${msg}`, '_blank', 'noopener')}; document.getElementById('year').textContent = new Date().getFullYear(); render();
-    </script>
-</body>
+<div id="loader" aria-hidden="true"><div><div class="logo">THE FRAME <span style="color:var(--gold)">STUDIO.</span></div><i></i><b id="pct">0</b></div></div>
+<div id="prog"></div><div id="cur"></div><div id="curd"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+<a class="logo mag" href="#home">THE FRAME <span>STUDIO.</span></a>
+<nav id="nav"><a href="#home">Home</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+<button id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</header>
+<main>
+<section class="hero" id="home">
+<div class="hero-in">
+<div class="eyebrow fx">Timeless • Authentic • Beautiful</div>
+<h1><span class="ln"><span>Every Moment</span></span><span class="ln"><span>Has a <em>Story.</em></span></span></h1>
+<p class="fx">Beautifully preserving your once-in-a-lifetime memories, one heartfelt frame at a time.</p>
+<div class="actions fx"><a class="btn mag" href="#portfolio"><span>Explore Our Albums</span></a><a class="btn outline mag" href="#contact"><span>Book a Session</span></a></div>
+</div>
+<div class="scroll fx">Scroll</div>
+</section>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+<section class="section" id="portfolio">
+<div class="sh rv"><div class="eyebrow">Our Selected Work</div><h2>Stories We've <em>Captured</em></h2><p>Step inside our albums and discover the moments that make life extraordinary.</p></div>
+<div class="filters rv"><button class="filter active" data-filter="all">All Albums</button><button class="filter" data-filter="wedding">Wedding</button><button class="filter" data-filter="baby">Baby Shower</button><button class="filter" data-filter="birthday">Birthday</button><button class="filter" data-filter="maternity">Maternity</button><button class="filter" data-filter="prewedding">Pre-Wedding</button></div>
+<div class="albums" id="albums"></div>
+</section>
+<section class="section about" id="about">
+<div class="frame rv"><img loading="lazy" src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1000&q=85" alt="Photographer with a camera" width="1000" height="1250"></div>
+<div>
+<div class="eyebrow rv">Behind The Lens</div>
+<h2 class="rv">Capturing Feelings, <em>Not Just Photographs.</em></h2>
+<p class="rv">At The Frame Studio, we believe every smile, every tear, and every celebration deserves to be remembered. We create timeless visual stories with a natural, cinematic touch.</p>
+<p class="rv">From grand weddings to intimate family celebrations, our passion is making your most meaningful memories last forever.</p>
+<div class="stats rv"><div><strong data-n="500" data-s="+">500+</strong><small>Happy Clients</small></div><div><strong data-n="8" data-s="+">8+</strong><small>Years Experience</small></div><div><strong data-n="1" data-s="K+">1K+</strong><small>Stories Captured</small></div></div>
+<p class="note">*Sample studio statistics — replace with actual figures.</p>
+</div>
+</section>
+<section class="section" id="services">
+<div class="sh rv"><div class="eyebrow">What We Offer</div><h2>Our Photography <em>Services</em></h2><p>Creative coverage tailored to every chapter of your life.</p></div>
+<div class="services">
+<div class="service rv"><div class="num">01 /</div><h3>Wedding Photography</h3><p>Candid moments, rituals, portraits and cinematic wedding films.</p></div>
+<div class="service rv"><div class="num">02 /</div><h3>Pre-Wedding Shoots</h3><p>Romantic, editorial storytelling at locations you love.</p></div>
+<div class="service rv"><div class="num">03 /</div><h3>Baby Shower</h3><p>Warm, joyful memories celebrating your little one's arrival.</p></div>
+<div class="service rv"><div class="num">04 /</div><h3>Birthday Events</h3><p>Colorful celebrations, candid laughter and milestone memories.</p></div>
+<div class="service rv"><div class="num">05 /</div><h3>Maternity Portraits</h3><p>Elegant and intimate portraits of your beautiful journey.</p></div>
+<div class="service rv"><div class="num">06 /</div><h3>Family &amp; Events</h3><p>Professional coverage for engagements, family and special occasions.</p></div>
+</div>
+</section>
+<section class="section contact" id="contact">
+<div>
+<div class="eyebrow rv">Let's Create Memories</div>
+<h2 class="rv">Tell Us Your <em>Story.</em></h2>
+<p class="rv">Planning something special? We'd love to capture it. Get in touch for dates, packages and bookings.</p>
+<div class="detail rv"><strong>Call / WhatsApp</strong>+91 98765 43210</div>
+<div class="detail rv"><strong>Email</strong>hello@theframestudio.example</div>
+<div class="detail rv"><strong>Visit Studio</strong>123, Main Road, Sangli, Maharashtra 416416</div>
+<div class="detail rv"><strong>Instagram</strong>@theframestudio</div>
+<p class="note">All contact details are placeholders. Replace before publishing.</p>
+</div>
+<form id="inquiry" class="rv">
+<div><label>Your Name<input name="name" required placeholder="Enter your full name"></label></div>
+<div><label>Phone Number<input name="phone" type="tel" required placeholder="Your contact number"></label></div>
+<div><label>Event Type<select name="event"><option>Wedding</option><option>Pre-Wedding</option><option>Baby Shower</option><option>Birthday</option><option>Maternity</option><option>Other Event</option></select></label></div>
+<div><label>Event Date<input name="date" type="date"></label></div>
+<div><label>Your Message<textarea name="message" placeholder="Tell us about your event..."></textarea></label></div>
+<button class="btn mag" type="submit"><span>Send Inquiry on WhatsApp ↗</span></button>
+<small>Opens WhatsApp with your inquiry; no information is stored on this website.</small>
+</form>
+</section>
+</main>
+<footer><div class="big" aria-hidden="true">The Frame Studio</div><div class="fb"><span>© <span id="year"></span> The Frame Studio. All rights reserved.</span><span>Made with love for life's beautiful moments.</span></div></footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery"><button class="close" id="close" aria-label="Close gallery">×</button><button class="prev" id="prev" aria-label="Previous photo">‹</button><img id="large" alt="Selected portfolio photograph"><button class="next" id="next" aria-label="Next photo">›</button><div class="counter" id="counter"></div></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// Replace these sample Unsplash photographs with the studio's actual client album images.
+const photos=[{cat:'wedding',title:'A Forever Kind of Love',type:'Wedding Album',id:'photo-1519741497674-611481863552'},{cat:'baby',title:'A Little Miracle',type:'Baby Shower Album',id:'photo-1515488042361-ee00e0ddd4e4'},{cat:'birthday',title:'Moments of Joy',type:'Birthday Album',id:'photo-1464366400600-7168b8af9bc3'},{cat:'prewedding',title:'Love in the Air',type:'Pre-Wedding Album',id:'photo-1529636798458-92182e662485'},{cat:'maternity',title:'The Beautiful Wait',type:'Maternity Album',id:'photo-1491013516836-7db643ee125a'},{cat:'wedding',title:'Together Forever',type:'Wedding Album',id:'photo-1537633552985-df8429e8048b'},{cat:'birthday',title:'Celebrate Life',type:'Birthday Album',id:'photo-1530103862676-de8c9debad1d'},{cat:'baby',title:'Sweet Beginnings',type:'Baby Shower Album',id:'photo-1544126592-807ade215a0b'},{cat:'prewedding',title:'Our Love Story',type:'Pre-Wedding Album',id:'photo-1511285560929-80b456fea0bc'}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<800,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const G=!!(window.gsap&&window.ScrollTrigger)&&!reduce;
+if(G){gsap.registerPlugin(ScrollTrigger);document.documentElement.classList.add('anim')}
+
+/* ---------- gallery (original behaviour preserved) ---------- */
+const albums=$('#albums');let shown=photos.slice(),current=0;
+function render(cat='all',animate=false){
+ shown=photos.filter(p=>cat==='all'||p.cat===cat);
+ albums.innerHTML=shown.map((p,i)=>`<article class="album" tabindex="0" role="button" aria-label="Open ${p.title} photo" data-i="${i}"><img loading="lazy" src="https://images.unsplash.com/${p.id}?w=750&q=80" alt="${p.type}: ${p.title}" width="750" height="940"><div class="album-content"><small>${p.type}</small><h3>${p.title}</h3><span>View Photograph ↗</span></div></article>`).join('');
+ $$('.album').forEach(el=>{
+  el.addEventListener('click',()=>openPhoto(+el.dataset.i));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter')openPhoto(+el.dataset.i)});
+  if(fine&&!reduce){
+   el.addEventListener('mousemove',e=>{const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;el.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});
+   el.addEventListener('mouseleave',()=>el.style.transform='');
+   el.style.transition='transform .5s cubic-bezier(.16,1,.3,1)';
+  }
+ });
+ if(G){const cfg={opacity:1,y:0,clipPath:'inset(0% 0 0 0)',duration:1.1,stagger:.1,ease:'power3.out',clearProps:'clipPath'};
+  gsap.fromTo('.album',{opacity:0,y:60,clipPath:'inset(14% 0 0 0)'},animate?cfg:{...cfg,scrollTrigger:{trigger:albums,start:'top 85%',once:true}})}
+}
+function openPhoto(i){current=(i+shown.length)%shown.length;$('#large').src=`https://images.unsplash.com/${shown[current].id}?w=1600&q=90`;$('#large').alt=shown[current].title;$('#counter').textContent=`${current+1} / ${shown.length} · ${shown[current].title}`;$('#lightbox').classList.add('open');$('#close').focus()}
+$('#close').onclick=()=>$('#lightbox').classList.remove('open');
+$('#prev').onclick=()=>openPhoto(current-1);$('#next').onclick=()=>openPhoto(current+1);
+$('#lightbox').onclick=e=>{if(e.target.id==='lightbox')e.currentTarget.classList.remove('open')};
+document.addEventListener('keydown',e=>{if(!$('#lightbox').classList.contains('open'))return;if(e.key==='Escape')$('#close').click();if(e.key==='ArrowLeft')openPhoto(current-1);if(e.key==='ArrowRight')openPhoto(current+1)});
+$$('.filter').forEach(b=>b.onclick=()=>{$('.filter.active').classList.remove('active');b.classList.add('active');render(b.dataset.filter,true);if(G)ScrollTrigger.refresh()});
+$('#inquiry').onsubmit=e=>{e.preventDefault();let f=new FormData(e.currentTarget),msg=`Hello The Frame Studio!%0AName: ${encodeURIComponent(f.get('name'))}%0APhone: ${encodeURIComponent(f.get('phone'))}%0AEvent: ${encodeURIComponent(f.get('event'))}%0ADate: ${encodeURIComponent(f.get('date')||'Not decided')}%0AMessage: ${encodeURIComponent(f.get('message')||'Please share your packages.')}`;window.open(`https://wa.me/919876543210?text=${msg}`,'_blank','noopener')};
+$('#year').textContent=new Date().getFullYear();
+const words=['Wedding','Pre-Wedding','Baby Shower','Birthday','Maternity','Family & Events'];
+$('#mq').innerHTML=[0,1].map(()=>words.map(w=>`<span>${w.replace('&','&amp;')}<b>✦</b></span>`).join('').repeat(2)).join('');
+render();
+
+/* ---------- nav, progress, cursor ---------- */
+const hd=$('header'),prog=$('#prog'),burger=$('#burger'),nav=$('#nav');
+let ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=scrollY;hd.classList.toggle('s',y>40);prog.style.transform=`scaleX(${y/(document.documentElement.scrollHeight-innerHeight||1)})`;ticking=false})},{passive:true});
+function toggleNav(o){nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+burger.onclick=()=>toggleNav(!nav.classList.contains('open'));
+$$('nav a').forEach(a=>a.addEventListener('click',()=>toggleNav(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')toggleNav(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section[id]').forEach(s=>io.observe(s));
+if(fine){
+ document.documentElement.classList.add('cur-on');
+ const c=$('#cur'),d=$('#curd');let mx=0,my=0,cx=0,cy=0;
+ addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;d.style.transform=`translate(${mx}px,${my}px)`});
+ (function l(){cx+=(mx-cx)*.16;cy+=(my-cy)*.16;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(l)})();
+ document.addEventListener('mouseover',e=>c.classList.toggle('h',!!e.target.closest('a,button,.album,input,select,textarea')));
+ if(!reduce){$$('.mag').forEach(el=>{el.addEventListener('mousemove',e=>{const b=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-b.left-b.width/2)*.25}px,${(e.clientY-b.top-b.height/2)*.35}px)`});el.addEventListener('mouseleave',()=>el.style.transform='')});
+  $$('.service').forEach(el=>el.addEventListener('mousemove',e=>{const b=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-b.left+'px');el.style.setProperty('--y',e.clientY-b.top+'px')}))}
+}
+
+/* ---------- motion ---------- */
+function intro(){
+ if(!G)return;
+ gsap.timeline({defaults:{ease:'power4.out'}})
+  .to('.hero .eyebrow',{opacity:1,y:0,duration:1})
+  .to('.hero .ln>span',{yPercent:0,y:0,transform:'none',duration:1.4,stagger:.14},'-=.7')
+  .to('.hero .fx:not(.eyebrow)',{opacity:1,y:0,duration:1,stagger:.12},'-=.9');
+}
+function boot(){
+ const L=$('#loader');
+ if(!G){L.remove();return}
+ const o={v:0};
+ gsap.to(o,{v:100,duration:1.3,ease:'power2.inOut',onUpdate(){$('#pct').textContent=Math.round(o.v);L.querySelector('i').style.setProperty('--p',o.v/100)},onComplete(){
+  gsap.to(L,{yPercent:-100,duration:1,ease:'power4.inOut',onComplete:()=>L.remove()});intro()}});
+ ScrollTrigger.batch('.rv',{start:'top 88%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1.1,stagger:.1,ease:'power3.out'})});
+ gsap.to('.frame img',{yPercent:-9,ease:'none',scrollTrigger:{trigger:'.frame',scrub:true}});
+ $$('[data-n]').forEach(el=>{const o={v:0},n=+el.dataset.n;ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:n,duration:2,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)+el.dataset.s})})});
+ gsap.to('.hero-in',{yPercent:-12,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ setTimeout(()=>{if($('#loader'))L.remove()},5000);
+}
+boot();
+
+/* ---------- 3D: aperture lens + orbiting photo frames ---------- */
+function init3D(){
+ const cv=$('#gl');
+ try{
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:!small,alpha:true,powerPreference:'high-performance'});
+  r.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+  const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);cam.position.set(0,0,10);
+  s.fog=new THREE.FogExp2(0x0d0c0b,.04);
+  s.add(new THREE.AmbientLight(0xffffff,.4));
+  const key=new THREE.PointLight(0xffd9a8,2.4,40);key.position.set(5,4,7);s.add(key);
+  const cool=new THREE.PointLight(0x7f97ff,1.1,40);cool.position.set(-7,-2,4);s.add(cool);
+  const rim=new THREE.PointLight(0xc9a77c,2.2,30);rim.position.set(0,-4,-5);s.add(rim);
+  const gold=new THREE.MeshStandardMaterial({color:0xc9a77c,metalness:1,roughness:.26}),dark=new THREE.MeshStandardMaterial({color:0x141210,metalness:.9,roughness:.32});
+  const root=new THREE.Group();s.add(root);
+  const lens=new THREE.Group();root.add(lens);
+  [[1.7,.13,gold],[1.38,.07,dark],[1.08,.1,gold]].forEach(([R,t,m],i)=>{const o=new THREE.Mesh(new THREE.TorusGeometry(R,t,24,110),m);o.position.z=-i*.14;lens.add(o)});
+  const bl=[],bg=new THREE.Group();lens.add(bg);
+  for(let i=0;i<8;i++){const p=new THREE.Group();p.rotation.z=i*Math.PI/4;const b=new THREE.Mesh(new THREE.BoxGeometry(.85,.5,.02),dark);b.position.x=.6;p.add(b);bg.add(p);bl.push(b)}
+  const core=new THREE.Mesh(new THREE.SphereGeometry(.34,48,48),new THREE.MeshStandardMaterial({color:0x050505,metalness:.2,roughness:.05,emissive:0x4a3016,emissiveIntensity:.9}));core.position.z=.05;lens.add(core);
+  const fr=new THREE.Group();root.add(fr);const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
+  const N=small?4:7,mats=[];
+  for(let i=0;i<N;i++){const a=i/N*Math.PI*2,R=3.7+(i%2)*.6,g=new THREE.Group();
+   const m=new THREE.MeshBasicMaterial({color:0x888888});mats.push(m);
+   g.add(new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.4),m));
+   const bd=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.5,.03),gold);bd.position.z=-.03;g.add(bd);
+   g.position.set(Math.sin(a)*R,(i%3-1)*.9,Math.cos(a)*R);g.rotation.y=a;g.userData={y:g.position.y,o:i};fr.add(g);
+   loader.load(`https://images.unsplash.com/${photos[i%photos.length].id}?w=400&q=70`,t=>{t.encoding=THREE.sRGBEncoding;m.map=t;m.color.set(0xcccccc);m.needsUpdate=true})}
+  const pc=small?150:380,pa=new Float32Array(pc*3);for(let i=0;i<pc*3;i++)pa[i]=(Math.random()-.5)*(i%3===2?16:22);
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+  const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xc9a77c,size:.035,transparent:true,opacity:.7}));s.add(dust);
+  let W,H,mx=0,my=0,tx=0,ty=0,p=0;
+  function size(){W=innerWidth;H=innerHeight;r.setSize(W,H,false);cam.aspect=W/H;
+   const m=W<800;root.position.set(m?0:2.6,m?1.7:0,0);root.scale.setScalar(m?.62:1);cam.updateProjectionMatrix()}
+  size();addEventListener('resize',size);
+  addEventListener('mousemove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+  const clock=new THREE.Clock();
+  function frame(){
+   const t=clock.getElapsedTime();mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+   p+=((scrollY/innerHeight)-p)*.08;
+   root.rotation.y=mx*.5+p*1.1;root.rotation.x=my*.25;root.position.y=(W<800?1.7:0)+p*1.6;
+   lens.rotation.z=t*.12+p*1.5;bg.rotation.z=-t*.1;
+   const ap=Math.sin(t*.8+p*4)*.18;bl.forEach(b=>b.rotation.z=.5+ap);
+   fr.rotation.y=t*.07+p*1.6;fr.children.forEach(g=>g.position.y=g.userData.y+Math.sin(t*.6+g.userData.o)*.18);
+   dust.rotation.y=t*.01+p*.2;cam.position.z=10+p*2.5;
+   cv.style.opacity=Math.max(.16,1-p*.85);
+  }
+  if(reduce){frame();r.render(s,cam);addEventListener('resize',()=>r.render(s,cam));return}
+  let vis=true;
+  (function loop(){requestAnimationFrame(loop);if(document.hidden||scrollY>innerHeight*3)return;frame();r.render(s,cam)})();
+ }catch(e){document.body.classList.add('nogl');cv.remove()}
+}
+(function(){let ok=false;try{const c=document.createElement('canvas');ok=!!(window.THREE&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){}
+ if(ok)init3D();else{document.body.classList.add('nogl');$('#gl').remove()}})();
+</script>
+</body>
 </html>
